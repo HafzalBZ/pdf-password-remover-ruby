@@ -1,0 +1,29 @@
+name: Native bundled QPDF tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - shell: pwsh
+        run: ./test-windows.ps1
+  macos:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - shell: bash
+        run: |
+          test "$(uname -m)" = x86_64
+          export RUBYLIB=lib
+          sh test.sh
